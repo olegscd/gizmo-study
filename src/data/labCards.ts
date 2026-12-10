@@ -1,0 +1,223 @@
+import type { Flashcard } from '../types';
+
+export const LAB_CARDS: Flashcard[] = [
+  // ============================================================================
+  // DECK: lab-unknowns (12 cards) — Multi-Test Carbohydrate & Lipid Unknowns
+  // ============================================================================
+  {
+    id: 'lab-unknowns-1',
+    deckId: 'lab-unknowns',
+    prompt: 'Carbohydrate Unknown A tests ==Molisch (+)==, ==Benedict’s (−)==, ==Barfoed’s (−)==, ==Iodine (−)==, and ==Seliwanoff’s (rapid cherry-red)==. What is Unknown A?',
+    answer: 'Sucrose',
+    clozeText: 'A carbohydrate that is Molisch (+), Benedict’s (−), and Seliwanoff’s (rapid cherry-red) is the non-reducing disaccharide {{sucrose}}.',
+    choices: [
+      'D-Fructose',
+      'Sucrose',
+      'Maltose',
+      'Starch',
+    ],
+    correctChoiceIndex: 1,
+    tutorExplanation:
+      'Molisch (+) confirms a carbohydrate, while Benedict’s (−) proves there is no free anomeric hemiacetal/hemiketal (non-reducing). Unlike starch or glycogen, Iodine (−) rules out polysaccharides, and the hot HCl in Seliwanoff’s reagent hydrolyzes the α(1↔2)β glycosidic bond and rapidly dehydrates the released D-fructose into 5-hydroxymethylfurfural (cherry-red).',
+    examTrap: 'D-Fructose is also Seliwanoff’s (+), but D-fructose is a reducing sugar (Benedict’s + and fast Barfoed’s +), whereas sucrose is Benedict’s (−).',
+    tags: ['lab-unknowns', 'carbohydrates', 'sucrose'],
+  },
+  {
+    id: 'lab-unknowns-2',
+    deckId: 'lab-unknowns',
+    prompt: 'Carbohydrate Unknown B tests ==Molisch (+)==, ==Benedict’s (+)==, ==Barfoed’s (negative at 5 min, brick-red only after 15+ min)==, ==Bial’s (−)==, and ==Mucic acid (+ white crystals)==. Identify Unknown B.',
+    answer: 'Lactose',
+    clozeText: 'A reducing sugar with slow Barfoed’s reduction and positive Mucic acid crystallization is the disaccharide {{lactose}}.',
+    choices: [
+      'D-Galactose',
+      'Maltose',
+      'Lactose',
+      'Sucrose',
+    ],
+    correctChoiceIndex: 2,
+    tutorExplanation:
+      'Benedict’s (+) proves a reducing sugar, while a slow Barfoed’s response (negative in weak acid at 3–5 min) diagnoses a reducing disaccharide rather than a monosaccharide. Boiling in conc. HNO₃ hydrolyzes lactose and oxidizes its D-galactose unit at C-1 and C-6 to symmetric, insoluble galactaric (mucic) acid crystals.',
+    examTrap: 'Do not pick D-galactose! D-Galactose also gives Mucic acid (+) crystals, but as a monosaccharide it reduces Barfoed’s reagent rapidly (within 2–3 min).',
+    tags: ['lab-unknowns', 'carbohydrates', 'lactose', 'mucic-acid'],
+  },
+  {
+    id: 'lab-unknowns-3',
+    deckId: 'lab-unknowns',
+    prompt: 'Carbohydrate Unknown C tests ==Molisch (+)==, ==Benedict’s (+)==, ==Barfoed’s (fast brick-red in 2 min)==, ==Seliwanoff’s (−)==, and ==Bial’s (blue-green)==. What is Unknown C?',
+    answer: 'D-Ribose (an aldopentose)',
+    clozeText: 'Fast Barfoed’s reduction plus a blue-green Bial’s orcinol complex identifies a reducing pentose such as {{D-ribose}}.',
+    choices: [
+      'D-Glucose',
+      'D-Fructose',
+      'Lactose',
+      'D-Ribose (an aldopentose)',
+    ],
+    correctChoiceIndex: 3,
+    tutorExplanation:
+      'Fast reduction of mildly acidic Barfoed’s Cu²⁺ confirms a monosaccharide, and Seliwanoff’s (−) rules out a ketose. Heating with conc. HCl and FeCl₃ in Bial’s test dehydrates 5-carbon pentoses into furfural (rather than 5-HMF from hexoses), which condenses with orcinol to yield the diagnostic blue-green complex.',
+    examTrap: 'Hexoses in Bial’s test produce 5-HMF, giving muddy brown/yellow solutions—ONLY pentoses (and uronic acids) produce the crisp blue-green color.',
+    tags: ['lab-unknowns', 'carbohydrates', 'bials-test', 'pentose'],
+  },
+  {
+    id: 'lab-unknowns-4',
+    deckId: 'lab-unknowns',
+    prompt: 'Carbohydrate Unknown D tests ==Molisch (+)==, ==Benedict’s (−)==, and gives a ==deep reddish-brown (mahogany)== color with I₂/KI; after boiling with HCl, the hydrolysate turns ==Benedict’s (+)== and ==Glucose oxidase (+)==. Identify Unknown D.',
+    answer: 'Glycogen',
+    clozeText: 'A non-reducing glucan that stains reddish-brown with I₂/KI and hydrolyzes to D-glucose is highly branched {{glycogen}}.',
+    choices: [
+      'Glycogen',
+      'Amylose',
+      'Cellulose',
+      'Maltose',
+    ],
+    correctChoiceIndex: 0,
+    tutorExplanation:
+      'Molisch (+) with Benedict’s (−) indicates a polysaccharide or non-reducing disaccharide, and acid hydrolysis yielding pure D-glucose confirms an α- or β-glucan. Frequent α(1→6) branches every 8–12 residues in glycogen restrict helical segments to short turns that trap I₂ with a reddish-brown absorption, unlike amylose’s long helices (deep blue-black).',
+    examTrap: 'Amylopectin gives a violet-red/purple I₂ tint, whereas glycogen gives a deeper reddish-brown/mahogany color and cellulose gives no I₂ color at all.',
+    tags: ['lab-unknowns', 'carbohydrates', 'glycogen', 'iodine-test'],
+  },
+  {
+    id: 'lab-unknowns-5',
+    deckId: 'lab-unknowns',
+    prompt: 'Carbohydrate Unknown E tests ==Molisch (+)==, ==Benedict’s (+)==, ==Barfoed’s (fast brick-red in 2 min)==, ==Bial’s (−)==, ==Seliwanoff’s (−)==, and ==Mucic acid (+ crystalline ppt)==. What is Unknown E?',
+    answer: 'D-Galactose',
+    clozeText: 'A fast-Barfoed’s monosaccharide that is Seliwanoff’s (−), Bial’s (−), and Mucic acid (+) is {{D-galactose}}.',
+    choices: [
+      'Lactose',
+      'D-Glucose',
+      'D-Galactose',
+      'D-Ribose',
+    ],
+    correctChoiceIndex: 2,
+    tutorExplanation:
+      'Fast Barfoed’s (+) restricts the candidate to a monosaccharide, Bial’s (−) eliminates pentoses, and Seliwanoff’s (−) eliminates ketoses—leaving an aldohexose. Hot conc. HNO₃ oxidizes both C-1 and C-6 to dicarboxylic acids; D-galactose yields meso-galactaric (mucic) acid, whose symmetry makes it insoluble and crystalline (unlike soluble glucaric acid from D-glucose).',
+    examTrap: 'Always pair Mucic acid with Barfoed’s test: fast Barfoed’s + Mucic (+) = D-galactose; slow Barfoed’s + Mucic (+) = lactose.',
+    tags: ['lab-unknowns', 'carbohydrates', 'galactose', 'mucic-acid'],
+  },
+  {
+    id: 'lab-unknowns-6',
+    deckId: 'lab-unknowns',
+    prompt: 'Carbohydrate Unknown F tests ==Molisch (+)==, ==Benedict’s (+)==, ==Barfoed’s (fast brick-red in 2 min)==, ==Seliwanoff’s (cherry-red in 45 sec)==, and ==Mucic acid (−)==. Identify Unknown F.',
+    answer: 'D-Fructose',
+    clozeText: 'A reducing monosaccharide (fast Barfoed’s +) that gives a rapid cherry-red Seliwanoff’s result is {{D-fructose}}.',
+    choices: [
+      'Sucrose',
+      'D-Fructose',
+      'D-Glucose',
+      'D-Galactose',
+    ],
+    correctChoiceIndex: 1,
+    tutorExplanation:
+      'Benedict’s (+) and fast Barfoed’s (+) establish a reducing monosaccharide, immediately eliminating sucrose. In Seliwanoff’s reagent (resorcinol + conc. HCl), ketohexoses like D-fructose dehydrate to 5-hydroxymethylfurfural much faster than aldohexoses, producing a cherry-red condensation product within 1 minute.',
+    examTrap: 'Aldohexoses (like D-glucose) will eventually turn pale pink/red in Seliwanoff’s test if boiled too long (>5 min)—timing is critical!',
+    tags: ['lab-unknowns', 'carbohydrates', 'fructose', 'seliwanoff'],
+  },
+  {
+    id: 'lab-unknowns-7',
+    deckId: 'lab-unknowns',
+    prompt: 'Lipid Extract 1 tests ==Acrolein (+)==, ==Hydroxamic acid (+)==, ==Phosphate (+)==, ==Kraut’s (+)==, and ==Liebermann-Burchard (−)==. Identify Lipid Extract 1.',
+    answer: 'Phosphatidylcholine (Lecithin)',
+    clozeText: 'A lipid testing positive for glycerol (Acrolein), esters (Hydroxamic), phosphate, and choline (Kraut’s) is {{phosphatidylcholine}}.',
+    choices: [
+      'Sphingomyelin',
+      'Phosphatidylethanolamine',
+      'Phosphatidylcholine (Lecithin)',
+      'Triolein',
+    ],
+    correctChoiceIndex: 2,
+    tutorExplanation:
+      'Phosphate (+) and Kraut’s (+) narrow the identity to a choline-containing phospholipid (PC or sphingomyelin). Because Acrolein (+) confirms a glycerol backbone and Hydroxamic acid (+) confirms fatty acyl ester bonds, the unknown must be phosphatidylcholine rather than amide-linked sphingomyelin.',
+    examTrap: 'Phosphatidylethanolamine is Acrolein (+), Hydroxamic (+), and Phosphate (+), but fails Kraut’s test because it lacks a quaternary choline group.',
+    tags: ['lab-unknowns', 'lipids', 'phosphatidylcholine'],
+  },
+  {
+    id: 'lab-unknowns-8',
+    deckId: 'lab-unknowns',
+    prompt: 'Lipid Extract 2 tests ==Acrolein (−)==, ==Hydroxamic acid (−)==, ==Phosphate (+)==, ==Kraut’s (+ orange-red ppt)==, and ==Liebermann-Burchard (−)==. Identify Lipid Extract 2.',
+    answer: 'Sphingomyelin',
+    clozeText: 'A choline- and phosphate-positive lipid that lacks glycerol (Acrolein −) and esters (Hydroxamic −) is {{sphingomyelin}}.',
+    choices: [
+      'Sphingomyelin',
+      'Phosphatidylcholine',
+      'Galactocerebroside',
+      'Phosphatidylserine',
+    ],
+    correctChoiceIndex: 0,
+    tutorExplanation:
+      'Kraut’s (+) and Phosphate (+) demonstrate a phosphocholine head group, yet Acrolein (−) rules out glycerol and Hydroxamic acid (−) rules out ester linkages. Only sphingomyelin pairs a phosphocholine head group with a ceramide core (sphingosine + amide-linked fatty acid).',
+    examTrap: 'Never assume Phosphate (+) implies a glycerophospholipid—sphingomyelin is the major non-glycerol phospholipid in animal cell membranes.',
+    tags: ['lab-unknowns', 'lipids', 'sphingomyelin'],
+  },
+  {
+    id: 'lab-unknowns-9',
+    deckId: 'lab-unknowns',
+    prompt: 'Lipid Extract 3 (extracted with CHCl₃:CH₃OH, low TLC Rf) tests ==NEGATIVE== for Acrolein, Hydroxamic acid, Phosphate, Kraut’s, and Liebermann-Burchard—but tests ==Molisch (+ violet ring)==. Identify Lipid Extract 3.',
+    answer: 'A neutral glycosphingolipid (e.g., Galactocerebroside)',
+    clozeText: 'A low-Rf lipid negative in all five classical lipid tests yet positive in {{Molisch’s test}} is a neutral glycosphingolipid such as {{galactocerebroside}}.',
+    choices: [
+      'Cholesteryl oleate',
+      'Sphingomyelin',
+      'A neutral glycosphingolipid (e.g., Galactocerebroside)',
+      'Phosphatidylinositol',
+    ],
+    correctChoiceIndex: 2,
+    tutorExplanation:
+      'All five negative lipid tests exclude glycerol (Acrolein −), ester bonds (Hydroxamic −), phosphate (Phosphate −), quaternary choline (Kraut’s −), and sterol rings (LB −). A positive Molisch ring alongside low silica TLC mobility proves the presence of a sugar head group attached to ceramide via a β-glycosidic linkage—a cerebroside.',
+    examTrap: 'Phosphatidylinositol also contains a 6-membered ring (inositol), but PI is Acrolein (+), Hydroxamic (+), Phosphate (+), and Molisch (−) because inositol is a sugar alcohol, not a dehydratable aldose/ketose.',
+    tags: ['lab-unknowns', 'lipids', 'cerebroside', 'molisch'],
+  },
+  {
+    id: 'lab-unknowns-10',
+    deckId: 'lab-unknowns',
+    prompt: 'Lipid Extract 4 migrates near the top of a hexane:ether:acetic acid silica TLC plate (==Rf ≈ 0.80==, just below cholesteryl esters) and tests ==Acrolein (+)==, ==Hydroxamic (+)==, ==Phosphate (−)==, ==LB (−)==, and ==decolorizes Br₂/CCl₄==. Identify Extract 4.',
+    answer: 'An unsaturated triacylglycerol (e.g., Triolein)',
+    clozeText: 'A high-Rf neutral lipid that is Acrolein (+), Hydroxamic (+), Phosphate (−), and decolorizes Br₂/CCl₄ is an {{unsaturated triacylglycerol}}.',
+    choices: [
+      'Tristearin (saturated TAG)',
+      'Cholesteryl linoleate',
+      'Phosphatidylcholine',
+      'An unsaturated triacylglycerol (e.g., Triolein)',
+    ],
+    correctChoiceIndex: 3,
+    tutorExplanation:
+      'High TLC Rf in nonpolar hexane/ether plus Phosphate (−) confirms a neutral lipid, while Acrolein (+) and Hydroxamic (+) verify a glycerol-ester structure (TAG). Rapid decolorization of Br₂/CCl₄ proves C=C unsaturation in the acyl chains, eliminating fully saturated tristearin.',
+    examTrap: 'Cholesteryl linoleate also decolorizes Br₂/CCl₄ and is Hydroxamic (+), but it is Acrolein (−) and Liebermann-Burchard (+) with an even higher Rf.',
+    tags: ['lab-unknowns', 'lipids', 'tlc', 'triacylglycerol'],
+  },
+  {
+    id: 'lab-unknowns-11',
+    deckId: 'lab-unknowns',
+    prompt: 'Lipid Extract 5 shows the ==highest spot (Rf ≈ 0.95)== on silica TLC in hexane:ether:acetic acid and tests ==Liebermann-Burchard (+ emerald green)==, ==Hydroxamic acid (+ burgundy)==, ==Acrolein (−)==, and ==Phosphate (−)==. Identify Extract 5.',
+    answer: 'Cholesteryl ester',
+    clozeText: 'Migrating at the top of silica TLC while testing Liebermann-Burchard (+) and Hydroxamic acid (+) identifies a {{cholesteryl ester}}.',
+    choices: [
+      'Free cholesterol',
+      'Cholesteryl ester',
+      'Biological wax',
+      'Triolein',
+    ],
+    correctChoiceIndex: 1,
+    tutorExplanation:
+      'An emerald-green Liebermann-Burchard reaction confirms the unsaturated steroid ring nucleus, narrowing the candidates to free cholesterol or a cholesteryl ester. Both Hydroxamic acid (+) (ester bond at C-3) and the highest silica TLC Rf (loss of the H-bonding C-3 −OH) unambiguously identify a cholesteryl ester.',
+    examTrap: 'Free cholesterol would appear much lower on the TLC plate (below TAGs) and test Hydroxamic acid (−).',
+    tags: ['lab-unknowns', 'lipids', 'tlc', 'cholesteryl-ester'],
+  },
+  {
+    id: 'lab-unknowns-12',
+    deckId: 'lab-unknowns',
+    prompt: 'Lipid Extract 6 has a ==high nonpolar TLC Rf== and tests ==Hydroxamic acid (+)==, ==Acrolein (−)==, ==Phosphate (−)==, ==Liebermann-Burchard (−)==, and ==fails to decolorize Br₂/CCl₄==. Identify Extract 6.',
+    answer: 'A saturated biological wax (e.g., Cetyl palmitate)',
+    clozeText: 'A nonpolar lipid that is Hydroxamic acid (+) yet Acrolein (−), Liebermann-Burchard (−), and Br₂-unreactive is a {{saturated wax}}.',
+    choices: [
+      'A saturated biological wax (e.g., Cetyl palmitate)',
+      'Tristearin (saturated TAG)',
+      'Cholesteryl palmitate',
+      'Free stearic acid',
+    ],
+    correctChoiceIndex: 0,
+    tutorExplanation:
+      'High TLC Rf and Hydroxamic acid (+) indicate a nonpolar ester, while Acrolein (−) eliminates glycerol esters (TAGs) and Liebermann-Burchard (−) eliminates cholesteryl esters. Thus the ester connects a long-chain fatty acid to a long-chain fatty alcohol (a wax), and persistent brown Br₂ confirms saturated chains.',
+    examTrap: 'Free stearic acid is also Acrolein (−), LB (−), and Br₂ (−), but it is Hydroxamic acid (−) (carboxylic acid, not ester) and has a much lower TLC Rf than waxes or TAGs.',
+    tags: ['lab-unknowns', 'lipids', 'tlc', 'wax'],
+  },
+];

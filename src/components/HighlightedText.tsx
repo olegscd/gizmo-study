@@ -6,7 +6,7 @@ interface HighlightedTextProps {
 }
 
 /**
- * Renders Gizmo-style ==highlighted terms== as vibrant focus chips inline.
+ * Renders ==highlighted terms== with a clean, understated focus tint.
  */
 export const HighlightedText: React.FC<HighlightedTextProps> = ({ text, className = '' }) => {
   const parts = text.split(/(==[^=]+==)/g);
@@ -18,7 +18,7 @@ export const HighlightedText: React.FC<HighlightedTextProps> = ({ text, classNam
           return (
             <mark
               key={idx}
-              className="mx-0.5 rounded-md bg-indigo-100 px-1.5 py-0.5 font-semibold text-indigo-800 dark:bg-indigo-500/25 dark:text-indigo-200"
+              className="rounded bg-zinc-200/80 px-1 py-0.5 font-semibold text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
             >
               {inner}
             </mark>

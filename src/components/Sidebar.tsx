@@ -1,168 +1,187 @@
 import React from 'react';
-import {
-  BookOpen,
-  ClipboardCheck,
-  Home,
-  Sparkles,
-  Trophy,
-  FolderOpen,
-} from 'lucide-react';
-import type { Deck, Folder, NavTab, CardProgress, Flashcard } from '../types';
+import { Moon, Plus, Sun, X } from 'lucide-react';
+import type { CardProgress, Deck, Flashcard, Folder } from '../types';
 import { isCardDue } from '../utils/srs';
-import { GizmoMascot } from './GizmoMascot';
 
 interface SidebarProps {
-  activeTab: NavTab;
-  onSelectTab: (tab: NavTab) => void;
   folders: Folder[];
   decks: Deck[];
   cards: Flashcard[];
   progress: Record<string, CardProgress>;
   selectedDeckId: string | null;
+  view: 'decks' | 'import';
+  darkMode: boolean;
+  mobileOpen: boolean;
+  onCloseMobile: () => void;
+  onSelectAll: () => void;
   onSelectDeck: (deckId: string) => void;
+  onSelectImport: () => void;
+  onToggleDark: () => void;
 }
 
-const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'decks', label: 'My Decks', icon: BookOpen },
-  { id: 'import', label: 'Magic Import', icon: Sparkles },
-  { id: 'exam', label: 'Mock Exam', icon: ClipboardCheck },
-  { id: 'leagues', label: 'Leagues & Stats', icon: Trophy },
-];
-
 export const Sidebar: React.FC<SidebarProps> = ({
-  activeTab,
-  onSelectTab,
   folders,
   decks,
   cards,
   progress,
   selectedDeckId,
+  view,
+  darkMode,
+  mobileOpen,
+  onCloseMobile,
+  onSelectAll,
   onSelectDeck,
+  onSelectImport,
+  onToggleDark,
 }) => {
+  const totalDue = cards.filter((c) => isCardDue(progress[c.id])).length;
   const getDueCount = (deckId: string) =>
     cards.filter((c) => c.deckId === deckId && isCardDue(progress[c.id])).length;
 
-  return (
-    <>
-      {/* Desktop Left Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-950 lg:flex">
-        {/* Brand Header */}
-        <div className="flex items-center gap-3 px-5 py-4">
-          <GizmoMascot mood="happy" size={40} className="shrink-0" />
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                Gizmo
-              </span>
-              <span className="rounded-md bg-indigo-100 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
-                Biochem
-              </span>
-            </div>
-            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              Active Recall & SRS
-            </p>
-          </div>
+  const content = (
+    <div className="flex h-full flex-col justify-between bg-white dark:bg-zinc-950">
+      <div className="flex min-h-0 flex-1 flex-col">
+        {/* Minimal wordmark */}
+        <div className="flex items-center justify-between px-5 pt-5 pb-4">
+          <button
+            onClick={() => {
+              onSelectAll();
+              onCloseMobile();
+            }}
+            className="text-left text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
+          >
+            gizmo
+          </button>
+          <button
+            onClick={onCloseMobile}
+            aria-label="Close navigation"
+            className="rounded-lg p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 lg:hidden"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
 
-        {/* Main Nav */}
-        <nav className="space-y-1 px-3">
-          {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-            const active = activeTab === id && (id !== 'decks' || !selectedDeckId);
+        {/* All Flashcards item */}
+        <div className="px-3">
+          <button
+            onClick={() => {
+              onSelectAll();
+              onCloseMobile();
+            }}
+            className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-sm transition ${
+              view === 'decks' && selectedDeckId === null
+                ? 'bg-zinc-900 font-medium text-white dark:bg-zinc-100 dark:text-zinc-900'
+                : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900'
+            }`}
+          >
+            <span>All Flashcards</span>
+            <span
+              className={`text-xs tabular-nums ${
+                view === 'decks' && selectedDeckId === null
+                  ? 'text-zinc-300 dark:text-zinc-600'
+                  : 'text-zinc-400 dark:text-zinc-500'
+              }`}
+            >
+              {totalDue}
+            </span>
+          </button>
+        </div>
+
+        {/* Deck list by folder */}
+        <nav className="mt-5 flex-1 space-y-5 overflow-y-auto px-3 pb-4">
+          {folders.map((folder) => {
+            const folderDecks = decks.filter((d) => d.folderId === folder.id);
+            if (folderDecks.length === 0) return null;
             return (
-              <button
-                key={id}
-                onClick={() => onSelectTab(id)}
-                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition ${
-                  active
-                    ? 'bg-indigo-50 text-indigo-700 shadow-xs ring-1 ring-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/30'
-                    : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-900'
-                }`}
-              >
-                <Icon className="h-4.5 w-4.5" />
-                <span>{label}</span>
-              </button>
+              <div key={folder.id}>
+                <div className="mb-1.5 px-2.5 text-[11px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                  {folder.name}
+                </div>
+                <div className="space-y-0.5">
+                  {folderDecks.map((deck) => {
+                    const due = getDueCount(deck.id);
+                    const active = view === 'decks' && selectedDeckId === deck.id;
+                    return (
+                      <button
+                        key={deck.id}
+                        onClick={() => {
+                          onSelectDeck(deck.id);
+                          onCloseMobile();
+                        }}
+                        className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[13px] transition ${
+                          active
+                            ? 'bg-zinc-900 font-medium text-white dark:bg-zinc-100 dark:text-zinc-900'
+                            : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+                        }`}
+                      >
+                        <span className="truncate">{deck.title}</span>
+                        <span
+                          className={`shrink-0 text-xs tabular-nums ${
+                            active
+                              ? 'text-zinc-300 dark:text-zinc-600'
+                              : 'text-zinc-400 dark:text-zinc-600'
+                          }`}
+                        >
+                          {due}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </nav>
+      </div>
 
-        {/* Deck Tree */}
-        <div className="mt-5 flex-1 overflow-y-auto border-t border-slate-100 px-3 pt-4 pb-6 dark:border-slate-800/80">
-          <div className="mb-2 flex items-center gap-1.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            <FolderOpen className="h-3.5 w-3.5" />
-            <span>Study Folders</span>
-          </div>
+      {/* Footer actions: Import + Theme */}
+      <div className="flex items-center justify-between gap-2 border-t border-zinc-200/80 px-3 py-3 dark:border-zinc-800/80">
+        <button
+          onClick={() => {
+            onSelectImport();
+            onCloseMobile();
+          }}
+          className={`flex flex-1 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+            view === 'import'
+              ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+              : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-900'
+          }`}
+        >
+          <Plus className="h-3.5 w-3.5" />
+          <span>Import notes</span>
+        </button>
 
-          <div className="space-y-4">
-            {folders.map((folder) => {
-              const folderDecks = decks.filter((d) => d.folderId === folder.id);
-              if (folderDecks.length === 0) return null;
-              return (
-                <div key={folder.id}>
-                  <div className="mb-1 flex items-center gap-1.5 px-2 text-xs font-extrabold text-slate-700 dark:text-slate-300">
-                    <span>{folder.icon}</span>
-                    <span className="truncate">{folder.name}</span>
-                  </div>
-                  <div className="space-y-0.5 pl-1">
-                    {folderDecks.map((deck) => {
-                      const due = getDueCount(deck.id);
-                      const isSel = activeTab === 'decks' && selectedDeckId === deck.id;
-                      return (
-                        <button
-                          key={deck.id}
-                          onClick={() => onSelectDeck(deck.id)}
-                          className={`group flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold transition ${
-                            isSel
-                              ? 'bg-indigo-600 text-white shadow-xs'
-                              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-900'
-                          }`}
-                        >
-                          <span className="flex min-w-0 items-center gap-1.5">
-                            <span className="text-sm">{deck.icon}</span>
-                            <span className="truncate">{deck.title}</span>
-                          </span>
-                          {due > 0 && (
-                            <span
-                              className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
-                                isSel
-                                  ? 'bg-white/20 text-white'
-                                  : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300'
-                              }`}
-                            >
-                              {due}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <button
+          onClick={onToggleDark}
+          title={darkMode ? 'Light mode' : 'Dark mode'}
+          aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+        >
+          {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop Sticky Sidebar */}
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 border-r border-zinc-200/80 dark:border-zinc-800/80 lg:block">
+        {content}
       </aside>
 
-      {/* Mobile Bottom Navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white/95 px-2 py-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95 lg:hidden">
-        {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-          const active = activeTab === id;
-          return (
-            <button
-              key={id}
-              onClick={() => onSelectTab(id)}
-              className={`flex flex-col items-center gap-0.5 rounded-xl px-2.5 py-1 text-[10px] font-bold transition ${
-                active
-                  ? 'text-indigo-600 dark:text-indigo-400'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <Icon className="h-5 w-5" />
-              <span>{label.split(' ')[0]}</span>
-            </button>
-          );
-        })}
-      </nav>
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div
+            onClick={onCloseMobile}
+            className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
+          />
+          <aside className="relative z-10 h-full w-64 border-r border-zinc-200 dark:border-zinc-800">
+            {content}
+          </aside>
+        </div>
+      )}
     </>
   );
 };

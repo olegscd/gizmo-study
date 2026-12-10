@@ -1,15 +1,13 @@
 export type MasteryLevel = 'new' | 'learning' | 'review' | 'mastered';
 
-export type StudyMode = 'memorise' | 'flashcards' | 'quiz' | 'cloze' | 'match';
-
-export type NavTab = 'home' | 'decks' | 'import' | 'exam' | 'leagues';
+export type StudyMode = 'flashcards' | 'memorise' | 'cloze' | 'quiz';
 
 export type AccentColor = 'indigo' | 'violet' | 'emerald' | 'amber' | 'rose' | 'cyan' | 'teal';
 
 export interface Flashcard {
   id: string;
   deckId: string;
-  /** Prompt text; wrap highlighted terms in ==term== for Gizmo-style emphasis */
+  /** Prompt text; wrap highlighted terms in ==term== for subtle inline emphasis */
   prompt: string;
   /** Concise canonical answer */
   answer: string;
@@ -19,9 +17,9 @@ export interface Flashcard {
   choices: [string, string, string, string];
   /** Index 0-3 of correct choice */
   correctChoiceIndex: number;
-  /** Gizmo Tutor step-by-step mechanistic breakdown */
+  /** Step-by-step chemical reasoning */
   tutorExplanation: string;
-  /** Common exam trap or comparison warning */
+  /** Common exam trap or distinction */
   examTrap?: string;
   tags: string[];
   starred?: boolean;
@@ -57,52 +55,4 @@ export interface Folder {
   icon: string;
   color: AccentColor;
   description: string;
-}
-
-export interface UserStats {
-  xp: number;
-  dailyXp: number;
-  dailyGoalXp: number;
-  streakDays: number;
-  lastStudyDate: string;
-  hearts: number;
-  maxHearts: number;
-  unlimitedHearts: boolean;
-  totalReviews: number;
-  totalCorrect: number;
-  bestMatchSeconds: number | null;
-  studyHistory: Record<string, number>;
-  completedExamBestScore: number | null;
-  soundEnabled: boolean;
-  darkMode: boolean;
-  displayName: string;
-}
-
-export interface ExamQuestion {
-  id: string;
-  section: 'Carbohydrates' | 'Lipids';
-  topic: string;
-  question: string;
-  choices: [string, string, string, string];
-  correctIndex: number;
-  explanation: string;
-  relatedDeckId: string;
-}
-
-export interface LabCaseRow {
-  test: string;
-  values: string[];
-}
-
-export interface LabCaseStudy {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  columns: string[];
-  rows: LabCaseRow[];
-  options: string[];
-  answers: Record<string, string>;
-  explanations: Record<string, string>;
-  note?: string;
 }
